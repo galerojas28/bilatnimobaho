@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A letter for you</title>
+<style>
+:root{--ink:#4a2c2a;--desk:#f3b6c1;--paper:#f6ecd9;--pink:#b8325a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--ink:#f6e3d8;--desk:#3d2029;--paper:#2e2622;--pink:#ff91ad}}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;background:var(--desk);color:var(--ink);font:bold min(3.8vw,18px)/1.25 "Courier New",Courier,monospace;transition:background 1s}
+pre{margin:0;font:inherit}
+button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;text-align:center;transition:opacity 1s}
+button pre{display:inline-block;text-align:left}
+#paper{display:none;opacity:0;transition:opacity 1s;text-align:center;padding:24px 0}
+#paper>pre{display:inline-block;text-align:left}
+.cats{display:flex;justify-content:center;gap:2ch;margin-top:2em;color:var(--pink);text-align:left}
+body.open{background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='c'%3E%3CfeTurbulence baseFrequency='.008' numOctaves='5' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='9' lighting-color='white'%3E%3CfeDistantLight azimuth='45' elevation='55'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='.3'/%3E%3C/svg%3E")}
+#paper>pre.msg{white-space:pre-wrap;width:min(34ch,90vw)}
+body.open{--ink:#4a2c2a;--pink:#a82c52;background-color:#e6d2aa}
+#paper>pre.msg{line-height:1.9em;background:repeating-linear-gradient(transparent 0 calc(1.9em - 1px),#a58a63 calc(1.9em - 1px) 1.9em)}
+</style>
+</head>
+<body>
+<button id="cover" aria-label="Open the letter"><pre> ______________________________
+|\                            /|
+|  \                        /  |
+|    \                    /    |
+|      \       _  _     /      |
+|        \    ( \/ )  /        |
+|          \___\  /__/         |
+|          /    \/   \         |
+|        /              \      |
+|      /      for you     \    |
+|    /                      \  |
+|__/__________________________\|</pre><br><br>tap the letter</button>
+<main id="paper">
+<pre class="msg">happy birthday my pretty,
+i hope  today reminds you of how loved you aree.   i wish you nothing but happiness and good things in life.
+  hopefully, ill get to see you soon. ive  been missing you more than i let on hehe and there are so many lil moments where i wish you were  around.
+ please take ccare  of  yourself always and enjoy your special day, you deserve to feel appreciated not just today, but every single day. happy birthday once again i love  youuuu:))</pre>
+<div class="cats"><pre> @@@           
+@@@@@   /\_/\  
+ \|/   ( o.o ) 
+  \\====&gt; ^ &lt;  
+   \/   (___)  </pre><pre>         _  _  
+ /\_/\  ( \/ ) 
+( ^o^ )  \  /  
+ &gt; ^ &lt;----\/   
+ (___)         </pre></div>
+</main>
+<script>
+const cover = document.getElementById('cover'), paper = document.getElementById('paper');
+cover.onclick = () => {
+  cover.disabled = true;
+  cover.style.opacity = 0;
+  setTimeout(() => {
+    cover.style.display = 'none';
+    document.body.className = 'open';
+    paper.style.display = 'block';
+    setTimeout(() => paper.style.opacity = 1, 50);
+  }, 1000);
+};
+</script>
+</body>
+</html>
